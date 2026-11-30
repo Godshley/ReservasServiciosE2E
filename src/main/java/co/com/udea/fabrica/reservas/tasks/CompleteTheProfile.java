@@ -1,6 +1,7 @@
 package co.com.udea.fabrica.reservas.tasks;
 
 import co.com.udea.fabrica.reservas.interactions.FillProfileForm;
+import co.com.udea.fabrica.reservas.interactions.OpenTheProfileForm;
 import co.com.udea.fabrica.reservas.interactions.SaveTheProfile;
 import co.com.udea.fabrica.reservas.models.ProviderProfile;
 import net.serenitybdd.screenplay.Actor;
@@ -18,6 +19,7 @@ public class CompleteTheProfile implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
+                OpenTheProfileForm.ofTheProvider(),
                 FillProfileForm.with(profile),
                 SaveTheProfile.information());
     }
