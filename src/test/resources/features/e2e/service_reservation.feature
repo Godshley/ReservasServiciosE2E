@@ -29,3 +29,19 @@ Feature: Service reservation from the provider's offer to the booking confirmati
     Then she should see the capacity message "Capacity updated to 2 per time slot."
     When she logs out of the platform
     Then she should see the guest menu
+
+    # The client finds the service and books it (HU-01, HU-03, HU-09, HU-14, HU-15, HU-16)
+    When the client registers an account
+      | name   | lastName | email                | password   |
+      | Camilo | Torres   | camilo@reservas.test | Camilo123! |
+    And he logs in with his new account
+    Then he should see the client menu
+    When he searches the service in the catalog
+    Then he should see the service card in the catalog
+    When he checks the availability of the service for tomorrow
+    Then he should see the time slot "09:00" available
+    When he books the time slot "09:00"
+    And he views his reservations
+    Then he should see his reservation with the state "Active"
+    When he logs out of the platform
+    Then he should see the guest menu
