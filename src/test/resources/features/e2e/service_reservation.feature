@@ -45,3 +45,14 @@ Feature: Service reservation from the provider's offer to the booking confirmati
     Then he should see his reservation with the state "Active"
     When he logs out of the platform
     Then he should see the guest menu
+
+    # The provider receives the notification and confirms the reservation (HU-03, HU-15, HU-16, HU-18)
+    When she logs in again with her account
+    And she reviews her notifications
+    Then she should see the notification "New booking"
+    When she views her agenda
+    And she confirms the reservation of the client
+    Then she should see the status message containing "is now Confirmed"
+    And she should see the reservation with the state "Confirmed"
+    When she logs out of the platform
+    Then she should see the guest menu
