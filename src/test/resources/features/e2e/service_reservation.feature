@@ -21,3 +21,11 @@ Feature: Service reservation from the provider's offer to the booking confirmati
       | name            | description                    | durationInMinutes | price | resource       |
       | Premium haircut | Haircut with wash and styling  | 60                | 50000 | Barber chair 1 |
     Then she should see the service in her services table
+    When she defines the working hours of the service for tomorrow's weekday
+      | startTime | endTime |
+      | 09:00     | 10:00   |
+    Then she should see the schedule message "Week saved."
+    When she sets the capacity of the service to 2 reservations per time slot
+    Then she should see the capacity message "Capacity updated to 2 per time slot."
+    When she logs out of the platform
+    Then she should see the guest menu
