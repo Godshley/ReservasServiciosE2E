@@ -64,7 +64,7 @@ demo {
 ## Decisiones técnicas
 
 - **Un solo escenario E2E.** Lo decidió el equipo: la reserva necesita el servicio, el horario y las cuentas de los pasos anteriores. Cada ejecución crea sus propios datos (correos, categoría y servicio con fecha y hora), así que se puede repetir.
-- **La plataforma pide sesión para completar el perfil.** Por eso Paula inicia sesión y luego completa el perfil (la plataforma la lleva sola a esa pantalla).
+- **La plataforma pide sesión para completar el perfil.** Por eso Paula inicia sesión y luego completa el perfil; la automatización abre `/dashboard/onboarding` de forma explícita (`OpenTheProfileForm`) sin depender de una redirección.
 - **La reserva es para mañana.** El horario del proveedor y la reserva del cliente usan el día de mañana (`BookingDate`), calculado al ejecutar.
 - **Fechas y horas con script.** Los campos `date` y `time` de Chrome dependen del idioma del sistema; `SetTheFieldValue` los llena con un script.
 - **Esperas.** Siempre `WaitUntil...forNoMoreThan(MaximumWaitTime.inSeconds()).seconds()`. En Serenity 4.1.0, `forNoMoreThan(Duration)` revisa la condición una sola vez.

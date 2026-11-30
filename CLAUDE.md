@@ -50,3 +50,4 @@
 2. La plataforma exige sesión para completar el perfil: Paula inicia sesión y luego completa el perfil.
 3. La reserva se hace para mañana; el horario del proveedor se crea para ese mismo día de la semana.
 4. Pausa de 2 s entre acciones, con fines académicos.
+5. El perfil del proveedor se abre con `OpenTheProfileForm` (URL `/dashboard/onboarding`), sin depender de la redirección del login.
